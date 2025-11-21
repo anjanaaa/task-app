@@ -54,13 +54,7 @@ export const AuthProvider = ({ children }) => {
       // For GitHub Pages, we need the full URL including the repository path
       // Remove both query parameters and URL fragments (#)
       const redirectUrl = window.location.href.split('?')[0].split('#')[0];
-      
-      console.log('🚨 TEST LOG - This should appear when button is clicked!');
-      console.log('🔍 Debug: window.location.origin:', window.location.origin);
-      console.log('🔍 Debug: window.location.href:', window.location.href);
-      console.log('🔍 Debug: window.location.hash:', window.location.hash);
-      console.log('🔍 Debug: Redirect URL (cleaned):', redirectUrl);
-      
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
